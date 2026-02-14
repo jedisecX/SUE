@@ -11,12 +11,15 @@ sudo apt install -y python3 python3-pip build-essential cmake
 echo "[*] Installing Python packages..."
 pip3 install -r requirements.txt
 
+echo "[*] Creating plugin directory..."
+mkdir -p ~/.sue_terminal/plugins
+
 SERVICE_FILE="/etc/systemd/system/sue.service"
 
 echo "[*] Creating systemd service at $SERVICE_FILE"
 sudo bash -c "cat > $SERVICE_FILE" <<EOF
 [Unit]
-Description=SUE Autonomous Assistant (llama.cpp)
+Description=SUE Terminal v5.0 - Plugin Extension System
 After=network.target
 
 [Service]
@@ -41,10 +44,9 @@ echo "[*] Starting SUE now..."
 sudo systemctl start sue.service
 
 echo "--------------------------------------------------"
-echo " SUE (llama.cpp edition) is installed."
-echo " Place your GGUF models as:"
-echo "   $INSTALL_DIR/models/sue.gguf"
-echo "   $INSTALL_DIR/models/embedding.gguf"
-echo " Then restart SUE with:"
-echo "   sudo systemctl restart sue"
+echo " SUE Terminal v5.0 is installed."
+echo " Plugin directory: ~/.sue_terminal/plugins/"
+echo " Logs: ~/.sue_terminal/logs/"
+echo " To run manually: python3 $INSTALL_DIR/sue.py"
+echo " To restart: sudo systemctl restart sue"
 echo "--------------------------------------------------"

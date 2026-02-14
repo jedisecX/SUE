@@ -1,5 +1,5 @@
-llama-cpp-python
-feedparser
-PyPDF2
-rich
 requests
+rich
+pdfplumber
+pyperclip
+urllib3
